@@ -1,0 +1,4 @@
+module qs.config
+singleton Colors 1.0 Colors.qml
+singleton Appearance 1.0 Appearance.qml
+singleton OverlayManager 1.0 OverlayManager.qml
