@@ -28,22 +28,7 @@ return {
 		build = ":TSUpdate",
 		config = function()
 			local parsers = {
-				"bash",
-				"dockerfile",
-				"yaml",
-				"json",
-				"toml",
-				"hcl",
-				"terraform",
-				"helm",
-				"gotmpl",
 				"python",
-				"go",
-				"gomod",
-				"gosum",
-				"gowork",
-				"make",
-				"diff",
 				"lua",
 				"markdown",
 				"markdown_inline",
@@ -52,17 +37,6 @@ return {
 			}
 
 			require("nvim-treesitter").install(parsers)
-
-			vim.api.nvim_create_autocmd("FileType", {
-				callback = function(args)
-					pcall(vim.treesitter.start, args.buf)
-					if vim.bo[args.buf].filetype == "sh" then
-						vim.bo[args.buf].indentexpr = "GetShIndent()"
-					else
-						vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-					end
-				end,
-			})
 		end,
 	},
 
