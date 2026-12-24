@@ -30,9 +30,9 @@ return {
 					auto_show_delay_ms = 300,
 				},
 
-				ghost_text = {
-					enabled = true,
-				},
+				-- ghost_text = {
+				-- 	enabled = true,
+				-- },
 			},
 		},
 	},
