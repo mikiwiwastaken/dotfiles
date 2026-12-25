@@ -45,8 +45,36 @@ return {
 				severity_sort = true,
 				float = {
 					border = "rounded",
-					source = "always",
+					source = "if_many",
+					focusable = false,
 				},
+			})
+
+			local diag_float_group = vim.api.nvim_create_augroup("DiagnosticFloat", { clear = true })
+			vim.api.nvim_create_autocmd("CursorHold", {
+				group = diag_float_group,
+				callback = function()
+					for _, win in ipairs(vim.api.nvim_list_wins()) do
+						local cfg = vim.api.nvim_win_get_config(win)
+						if cfg.relative ~= "" and vim.w[win].diagnostic_float then
+							return
+						end
+					end
+
+					local line = vim.api.nvim_win_get_cursor(0)[1] - 1
+					if vim.tbl_isempty(vim.diagnostic.get(0, { lnum = line })) then
+						return
+					end
+
+					local _, win = vim.diagnostic.open_float(nil, {
+						focus = false,
+						scope = "cursor",
+						close_events = { "BufLeave", "CursorMoved", "InsertEnter", "FocusLost" },
+					})
+					if win then
+						vim.w[win].diagnostic_float = true
+					end
+				end,
 			})
 		end,
 	},
