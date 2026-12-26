@@ -1,8 +1,6 @@
 export EDITOR="nvim"
 export VISUAL="nvim"
 
-export PATH="$PATH:$(go env GOPATH)/bin"
-
 # History
 HISTFILE=~/.zsh_history
 HISTSIZE=10000
@@ -52,19 +50,21 @@ alias lt="eza -l -s modified --icons auto"
 alias lk="eza -l -s size --icons auto"
 alias tree="eza --tree --icons auto"
 
-alias g='git'
-alias gs='git status -s'
+alias gs='git status --short --branch'
 alias ga='git add'
 alias gaa='git add --all'
-alias gc='git commit -m'
-alias gca='git commit --amend --no-edit'
-alias gco='git checkout'
-alias gcb='git checkout -b'
-alias gp='git push'
-alias gpf='git push --force-with-lease'
-alias gl='git pull'
 alias gd='git diff'
-alias glg='git log --oneline --graph --decorate --all'
+alias gds='git diff --staged'
+alias gc='git commit'
+alias gca='git commit --amend'
+alias gb='git branch'
+alias gsw='git switch'
+alias gnew='git switch -c'
+alias glog='git log --oneline --decorate --graph'
+alias gloga='git log --oneline --decorate --graph --all'
+alias gp='git push'
+alias gpl='git pull --ff-only'
+alias gf='git fetch'
 
 alias cat="bat"
 alias ncmpcpp="$HOME/.local/bin/ncmpcpp-mocha"
