@@ -35,12 +35,3 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 		end
 	end,
 })
-
-vim.lsp.config("gdscript", {
-  cmd = vim.lsp.rpc.connect("127.0.0.1", 6005),
-  filetypes = { "gdscript" },
-  root_markers = { "project.godot", ".git" },
-})
-
-vim.lsp.enable("gdscript")
-
