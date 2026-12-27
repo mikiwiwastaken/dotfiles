@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Usage: record region|window|full [none|system|mic]   (run again to stop)
+set -euo pipefail
+
+usage="Usage: record region|window|full [none|system|mic]"
+
+if pgrep -x wf-recorder >/dev/null; then
+  pkill -INT -x wf-recorder   # SIGINT lets wf-recorder finalize the file
+  exit 0
+fi
+
+case "${2:-none}" in
+  none)   audio=() ;;
+  system) audio=(--audio="$(pactl get-default-sink).monitor") ;;
+  mic)    audio=(--audio="$(pactl get-default-source)") ;;
+  *)      echo "$usage" >&2; exit 1 ;;
+esac
+
+case "${1:-}" in
+  region)
+    area=$(slurp) || exit 0
+    target=(-g "$area")
+    ;;
+  window)
+    visible=$(hyprctl monitors -j | jq -c '[.[].activeWorkspace.id]')
+    area=$(hyprctl clients -j |
+      jq -r --argjson ws "$visible" '.[]
+        | select(.mapped and (.hidden | not))
+        | select(.workspace.id as $id | $ws | index($id))
+        | "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"' |
+      slurp -r) || exit 0
+    target=(-g "$area")
+    ;;
+  full)
+    output=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')
+    target=(-o "$output")
+    ;;
+  *)
+    echo "$usage" >&2
+    exit 1
+    ;;
+esac
+
+dir="$HOME/Videos/Recordings"
+mkdir -p "$dir"
+file="$dir/$(date +%Y-%m-%d_%H-%M-%S).mp4"
+
+notify-send -t 2000 "Recording started" "Run record again to stop"
+sleep 2   # let the notification disappear before capturing
+
+# yuv420p plays everywhere and needs even width and height
+if wf-recorder "${target[@]}" "${audio[@]}" -x yuv420p \
+  -F "crop=trunc(iw/2)*2:trunc(ih/2)*2" -f "$file"; then
+  notify-send "Recording saved" "$file"
+else
+  notify-send -u critical "Recording failed" "Run record in a terminal to see why"
+fi

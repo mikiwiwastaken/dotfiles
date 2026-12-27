@@ -1,0 +1,8 @@
+require("modules.env")
+require("modules.monitors")
+require("modules.autostart")
+require("modules.input")
+require("modules.appearance")
+require("modules.animations")
+require("modules.keybinds")
+require("modules.rules")

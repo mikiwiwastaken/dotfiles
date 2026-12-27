@@ -1,0 +1,65 @@
+hl.config({
+	general = {
+		gaps_in = 4,
+		gaps_out = 8,
+
+		border_size = 1,
+
+		col = {
+			active_border = "rgb(89b4fa)",
+			inactive_border = "rgb(45475a)",
+		},
+
+		resize_on_border = true,
+		allow_tearing = false,
+		layout = "dwindle",
+
+		snap = {
+			enabled = true,
+		},
+	},
+
+	decoration = {
+		rounding = 6,
+		rounding_power = 2,
+
+		active_opacity = 1.0,
+		inactive_opacity = 1.0,
+
+		shadow = {
+			enabled = true,
+			range = 4,
+			render_power = 3,
+			color = 0xee1a1a1a,
+		},
+
+		blur = {
+			enabled = true,
+			size = 3,
+			passes = 1,
+			vibrancy = 0.1696,
+		},
+	},
+
+	animations = {
+		enabled = true,
+	},
+
+	misc = {
+		disable_hyprland_logo = true,
+		disable_splash_rendering = true,
+		key_press_enables_dpms = true,
+		mouse_move_enables_dpms = true,
+		font_family = "JetBrainsMono Nerd Font",
+		bell_sound = "none",
+	},
+
+	ecosystem = {
+		no_donation_nag = true,
+		no_update_news = true,
+	},
+
+	dwindle = {
+		preserve_split = true,
+	},
+})
