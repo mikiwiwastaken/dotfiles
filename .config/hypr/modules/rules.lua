@@ -30,6 +30,11 @@ hl.layer_rule({
 })
 
 hl.layer_rule({
+    match = { namespace = "^quickshell-power" },
+    blur = true,
+})
+
+hl.layer_rule({
 	match = { namespace = "^(hyprpicker|selection)$" },
 	no_anim = true,
 })
