@@ -7,8 +7,9 @@
 #   2. Installs the AUR packages
 #   3. Applies the GTK theme with gsettings
 #   4. Checks out the dotfiles into $HOME from a bare repo in ~/.dotfiles
-#   5. Enables the mpd user service and the services the controls rely on
-#   6. Optionally sets up hybrid Intel + NVIDIA graphics (only offered when
+#   5. Creates the directories for mpd and enables the mpd user service
+#   6. Enables the services the controls rely on
+#   7. Optionally sets up hybrid Intel + NVIDIA graphics (only offered when
 #      both GPUs are detected)
 #
 # Usage:
@@ -209,7 +210,10 @@ install_dotfiles() {
   git --git-dir="$DOTFILES_DIR" config --local status.showUntrackedFiles no
 }
 
-enable_mpd() {
+setup_mpd() {
+  log "Creating the mpd directories"
+  mkdir -p "$CONFIG_DIR/mpd/playlists" "$HOME/.local/state/mpd" "$HOME/Music"
+
   log "Enabling the mpd user service"
 
   if ! command -v systemctl >/dev/null; then
@@ -340,7 +344,7 @@ main() {
   install_aur_packages
   set_gtk_theme
   install_dotfiles
-  enable_mpd
+  setup_mpd
   setup_services
 
   if has_hybrid_gpu && ask "Intel and NVIDIA GPUs detected. Set up hybrid graphics?" n; then

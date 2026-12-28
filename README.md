@@ -80,23 +80,21 @@ gsettings set org.gnome.desktop.interface cursor-theme 'catppuccin-mocha-dark-cu
 
 #### 3. Dotfiles
 
-Back up any existing `~/.config`, `~/.local/bin` and `~/.zshrc` files first. Clone the repo as a bare repository outside the config directory, then check its files out into your home directory:
+Back up any existing `~/.config`, `~/.local/bin` and `~/.zshrc` files first, then clone the repo:
 
 ```bash
 git clone --bare https://github.com/mikiwiwastaken/dotfiles.git ~/.dotfiles
-git --git-dir="$HOME/.dotfiles" --work-tree="$HOME" checkout -f -B main main
-git --git-dir="$HOME/.dotfiles" config --local status.showUntrackedFiles no
 ```
 
-To update the dotfiles later:
+#### 4. mpd
+
+Create the directories for mpd playlists, database/state files, and music:
 
 ```bash
-git --git-dir="$HOME/.dotfiles" --work-tree="$HOME" pull --ff-only origin main
+mkdir -p ~/.config/mpd/playlists ~/.local/state/mpd ~/Music
 ```
 
-#### 4. Start the mpd service
-
-`mpd` runs as a systemd user service (do not use the system-wide one). Enable it so it starts on login and start it now:
+Start the mpd service:
 
 ```bash
 systemctl --user enable --now mpd.service
