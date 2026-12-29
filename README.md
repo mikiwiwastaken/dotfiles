@@ -54,7 +54,7 @@ sudo pacman -Syu --needed \
   ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji noto-fonts-cjk \
   kitty zsh zsh-autosuggestions zsh-syntax-highlighting zsh-completions \
   starship eza bat less ripgrep fd dust vivid fzf zoxide \
-  neovim unzip tree-sitter-cli yazi ffmpeg 7zip jq poppler resvg \
+  neovim nodejs npm unzip tree-sitter-cli yazi ffmpeg 7zip jq poppler resvg \
   btop fastfetch cava mpd rmpc imv mpv zathura zathura-pdf-mupdf tesseract-data-eng
 ```
 
