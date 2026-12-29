@@ -31,6 +31,7 @@ return {
         go = { "gofmt" },
         rust = { "rustfmt" },
         sh = { "shfmt" },
+        markdown = { "prettier" },
       },
     },
   },
