@@ -84,6 +84,8 @@ Back up any existing `~/.config`, `~/.local/bin` and `~/.zshrc` files first, the
 
 ```bash
 git clone --bare https://github.com/mikiwiwastaken/dotfiles.git ~/.dotfiles
+git --git-dir="$HOME/.dotfiles" --work-tree="$HOME" checkout -f -B main main
+git --git-dir="$HOME/.dotfiles" config --local status.showUntrackedFiles no
 ```
 
 #### 4. mpd
