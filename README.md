@@ -7,7 +7,7 @@ A Catppuccin Mocha Hyprland setup for Arch Linux.
 | Role                 | Tool                    |
 | -------------------- | ----------------------- |
 | Compositor           | Hyprland                |
-| Shell                | Quickshell              |
+| Desktop-shell        | Quickshell              |
 | Wallpaper            | hyprpaper               |
 | Lock screen / idle   | hyprlock + hypridle     |
 | Terminal             | kitty                   |
