@@ -90,3 +90,6 @@ export RIPGREP_CONFIG_PATH="$HOME/.config/ripgrep/config"
 
 # vivid
 export LS_COLORS="$(vivid generate catppuccin-mocha)"
+
+# npm
+export PATH="$HOME/.npm-global/bin:$PATH"

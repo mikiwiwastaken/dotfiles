@@ -88,7 +88,16 @@ git --git-dir="$HOME/.dotfiles" --work-tree="$HOME" checkout -f -B main main
 git --git-dir="$HOME/.dotfiles" config --local status.showUntrackedFiles no
 ```
 
-#### 4. mpd
+#### 4. npm
+
+Set npm global prefix:
+
+```bash
+mkdir -p ~/.npm-global
+npm config set prefix ~/.npm-global
+```
+
+#### 5. mpd
 
 Create the directories for mpd playlists, database/state files, and music:
 

@@ -7,9 +7,10 @@
 #   2. Installs the AUR packages
 #   3. Applies the GTK theme with gsettings
 #   4. Checks out the dotfiles into $HOME from a bare repo in ~/.dotfiles
-#   5. Creates the directories for mpd and enables the mpd user service
-#   6. Enables the services the controls rely on
-#   7. Optionally sets up hybrid Intel + NVIDIA graphics (only offered when
+#   5. Sets npm global config
+#   6. Creates the directories for mpd and enables the mpd user service
+#   7. Enables the services the controls rely on
+#   8. Optionally sets up hybrid Intel + NVIDIA graphics (only offered when
 #      both GPUs are detected)
 #
 # Usage:
@@ -210,6 +211,18 @@ install_dotfiles() {
   git --git-dir="$DOTFILES_DIR" config --local status.showUntrackedFiles no
 }
 
+set_npm_prefix() {
+  log "Setting npm global prefix to $HOME/.npm-global"
+
+  if ! command -v npm >/dev/null; then
+    warn "npm not found, skipping npm prefix setup."
+    return
+  fi
+
+  mkdir -p "$HOME/.npm-global"
+  npm config set prefix "$HOME/.npm-global"
+}
+
 setup_mpd() {
   log "Creating the mpd directories"
   mkdir -p "$CONFIG_DIR/mpd/playlists" "$HOME/.local/state/mpd" "$HOME/Music"
@@ -344,6 +357,7 @@ main() {
   install_aur_packages
   set_gtk_theme
   install_dotfiles
+  set_npm_prefix
   setup_mpd
   setup_services
 
