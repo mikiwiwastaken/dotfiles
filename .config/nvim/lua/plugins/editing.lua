@@ -1,13 +1,26 @@
 return {
-	-- Auto close brackets and quotes: ( ) [ ] { } " ' `
+  -- Auto close brackets and quotes: ( ) [ ] { } " ' `
+  {
+    "windwp/nvim-autopairs",
+    event = "InsertEnter",
+    opts = {
+      check_ts = true,
+    },
+  },
+
+  -- Add/change/delete surrounding pairs: ysiw" / cs"' / ds"
+  { "kylechui/nvim-surround", version = "*", event = "VeryLazy", opts = {} },
+
+	-- Auto close HTML/JSX tags
 	{
-		"windwp/nvim-autopairs",
-		event = "InsertEnter",
+		"windwp/nvim-ts-autotag",
+		event = "VeryLazy",
 		opts = {
-			check_ts = true,
+			opts = {
+				enable_close = true,
+				enable_rename = true,
+				enable_close_on_slash = false,
+			},
 		},
 	},
-
-	-- Add/change/delete surrounding pairs: ysiw" / cs"' / ds"
-	{ "kylechui/nvim-surround", version = "*", event = "VeryLazy", opts = {} },
 }
