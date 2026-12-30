@@ -89,7 +89,7 @@ PanelWindow {
             return true
         }
 
-        // number keys 1..N, or the letter shown on the button
+        // number keys 1..N, or the action's letter
         let index = event.key - Qt.Key_1
         if (index < 0 || index >= actions.length)
             index = actions.findIndex(a => event.key === a.key.charCodeAt(0))
@@ -133,16 +133,6 @@ PanelWindow {
                 radius: Theme.radius
                 color: selected ? Theme.muted : Theme.background
                 border.color: confirming ? Theme.warning : selected ? Theme.accent : Theme.muted
-
-                // shortcut hint
-                Text {
-                    anchors { top: parent.top; left: parent.left; margins: 6 }
-                    text: button.modelData.key
-                    color: Theme.text
-                    opacity: 0.5
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSize
-                }
 
                 Column {
                     anchors.centerIn: parent
