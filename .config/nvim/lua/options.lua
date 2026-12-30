@@ -21,3 +21,4 @@ o.backup = false
 o.swapfile = false
 o.ruler = false
 o.showcmd = false
+o.mouse = ""
