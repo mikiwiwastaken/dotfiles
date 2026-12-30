@@ -12,6 +12,9 @@ set database sqlite
 # Page number offset (adjusts page numbers to match printed book indices)
 # set offset 0
 
+# Font for UI text
+set font "JetBrainsMono Nerd Font 10"
+
 # Custom keybindings (Vim-like controls are default)
 map [normal] f toggle_fullscreen
 map [fullscreen] f toggle_fullscreen
