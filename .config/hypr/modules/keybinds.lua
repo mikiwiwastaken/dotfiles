@@ -1,13 +1,13 @@
 local mainMod = "SUPER"
 
 -------------------------------------------------------------------- independent keybinds
-hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("kitty"))
+hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("kitty"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("kitty -e yazi"))
 hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd("kitty -e btop"))
-hl.bind(mainMod .. " + SUPER_L", hl.dsp.exec_cmd("qs ipc call launcher toggle"), { release = true })
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("qs ipc call launcher toggle"), { release = true })
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("qs ipc call launcher clipboard"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc call dnd toggle"))
-hl.bind("SUPER + Escape", hl.dsp.exec_cmd("qs ipc call power toggle"))
+hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("qs ipc call power toggle"))
 hl.define_submap("powermenu", function()
   local function close()
     hl.dispatch(hl.dsp.submap("reset"))
