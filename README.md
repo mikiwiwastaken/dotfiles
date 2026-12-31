@@ -8,21 +8,21 @@ A Catppuccin Mocha Hyprland setup for Arch Linux.
 | -------------------- | ----------------------- |
 | Compositor           | Hyprland                |
 | Desktop-shell        | Quickshell              |
-| Wallpaper            | hyprpaper               |
-| Lock screen / idle   | hyprlock + hypridle     |
-| Terminal             | kitty                   |
+| Wallpaper            | Hyprpaper               |
+| Lock screen / idle   | Hyprlock + Hypridle     |
+| Terminal             | Kitty                   |
 | Shell / prompt       | zsh + Starship          |
-| Code editor          | neovim                  |
-| File manager         | yazi                    |
+| Code editor          | Neovim                  |
+| File manager         | Yazi                    |
 | System monitor       | btop                    |
 | Music player         | rmpc                    |
 | Image viewer         | imv                     |
-| Document viewer      | zathura                 |
+| Document viewer      | Zathura                 |
 | Video / audio player | mpv                     |
 | Screenshots          | grim + slurp            |
 | Recordings           | wf-recorder             |
 | Clipboard history    | cliphist + wl-clipboard |
-| Polkit agent         | hyprpolkitagent         |
+| Polkit agent         | Hyprpolkitagent         |
 | Theme                | Catppuccin Mocha        |
 | Icon Theme           | Papirus                 |
 | Font                 | JetBrainsMono Nerd Font |
