@@ -67,6 +67,7 @@ alias gloga='git log --oneline --decorate --graph --all'
 alias gp='git push'
 alias gpl='git pull --ff-only'
 alias gf='git fetch'
+alias dotfiles='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
 
 # Shell wrapper
 function y() {
